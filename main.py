@@ -31,6 +31,9 @@ CALL = (
 
 
 def main() -> None:
+    # The gate refuses anything outside 1-180 chars; fail loudly here
+    # rather than shipping a line the scorer would mark invalid.
+    assert 1 <= len(CALL) <= 180, f"call is {len(CALL)} chars, gate needs 1-180"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(CALL)
